@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAXI2233 Chapter 1 Mastery Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column of study notes, sticky section bar on top, answers folded away so you can test yourself first. */
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --ink:#18212f; --muted:#5a6678; --line:#d6dce6;
+  --accent:#2446a8; --accent-soft:#e6ecfb; --warn:#9a5b00; --warn-soft:#fdf1d8; --good:#17694a; --good-soft:#e0f3ea; --bad:#a52a2a; --bad-soft:#fbe6e4;
+  --display:"IBM Plex Serif",Georgia,serif; --body:"IBM Plex Sans","Segoe UI",Arial,sans-serif; --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11161f; --surface:#1a212d; --ink:#e6eaf1; --muted:#9aa6b8; --line:#2f3948;
+    --accent:#8fa8ff; --accent-soft:#222e4d; --warn:#f0bb5c; --warn-soft:#3a2e14; --good:#6fd3a6; --good-soft:#173528; --bad:#ff9a92; --bad-soft:#40201e;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11161f; --surface:#1a212d; --ink:#e6eaf1; --muted:#9aa6b8; --line:#2f3948;
+  --accent:#8fa8ff; --accent-soft:#222e4d; --warn:#f0bb5c; --warn-soft:#3a2e14; --good:#6fd3a6; --good-soft:#173528; --bad:#ff9a92; --bad-soft:#40201e;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav .in{max-width:900px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto}
+nav a{white-space:nowrap;text-decoration:none;font-size:14px;font-weight:500;color:var(--muted);padding:6px 10px;border-radius:6px}
+nav a:hover{background:var(--accent-soft);color:var(--accent)}
+main{max-width:900px;margin:0 auto;padding:28px 16px 80px;display:flex;flex-direction:column;gap:44px}
+header h1{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.15;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:65ch}
+section{display:flex;flex-direction:column;gap:14px}
+h2{font-family:var(--display);font-weight:600;font-size:25px;margin:0;padding-bottom:6px;border-bottom:2px solid var(--ink);text-wrap:balance}
+h3{font-size:18px;font-weight:600;margin:10px 0 0}
+h4{font-size:15px;font-weight:600;margin:8px 0 0;color:var(--muted)}
+p,ul,ol{margin:0;max-width:70ch}
+ul,ol{padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.trap{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:4px;padding:10px 14px}
+.trap b:first-child{color:var(--warn)}
+.tip{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:4px;padding:8px 12px;font-size:15px}
+.tw{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums;min-width:min(100%,360px)}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+tfoot td{font-weight:600;background:var(--bg)}
+.num,code,pre{font-family:var(--mono);font-size:14px}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;margin:0;line-height:1.5}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.93em;line-height:1.25;margin:0 2px}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 5px 1px}
+.fr>span:last-child{padding:1px 5px 0}
+.rt{white-space:nowrap}.rad{border-top:1px solid currentColor;padding:0 3px}
+.bar{text-decoration:overline}
+.formula{font-size:17px;padding:6px 0}
+.tree{display:grid;gap:8px}
+.tree .row{display:flex;gap:8px;flex-wrap:wrap}
+.node{flex:1 1 180px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.node b{display:block}
+.node small{color:var(--muted)}
+.node.top{border-color:var(--accent);background:var(--accent-soft)}
+details.sol{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+details.sol+details.sol{margin-top:-6px}
+summary{cursor:pointer;padding:10px 14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"Show working";margin-left:auto;font-size:13px;color:var(--accent);font-weight:500}
+details[open]>summary::after{content:"Hide"}
+.tag{font-family:var(--mono);font-size:13px;font-weight:500;background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:1px 7px}
+.st{font-weight:600}
+.chk{font-size:12.5px;color:var(--good);background:var(--good-soft);border-radius:10px;padding:1px 8px}
+.sb{padding:4px 14px 16px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line)}
+.q{color:var(--muted);font-size:15px;padding-top:10px}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:var(--body);font-size:12px;fill:var(--muted)}
+.calc label{font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:4px}
+textarea,input[type=number]{font:inherit;font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;width:100%}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-weight:500;font-size:14px;cursor:pointer;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:7px 14px}
+button.ghost{background:transparent;color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg label{flex-direction:row;padding:6px 12px;cursor:pointer;font-weight:500;font-size:14px}
+.seg input{position:absolute;opacity:0}
+.seg label:has(input:checked){background:var(--accent);color:var(--surface)}
+.seg label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
+.out{display:flex;flex-direction:column;gap:8px}
+.err{color:var(--bad);font-size:14px}
+.qz{display:flex;flex-direction:column;gap:12px}
+.qq{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.qq p{font-weight:500}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.opts button{background:var(--bg);color:var(--ink);border-color:var(--line);text-align:left;font-weight:400}
+.opts button:hover:not(:disabled){border-color:var(--accent)}
+.opts button.right{background:var(--good-soft);border-color:var(--good);color:var(--good);font-weight:600}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opts button:disabled{cursor:default}
+.why{font-size:14.5px;color:var(--muted)}
+.score{font-weight:600;position:sticky;bottom:10px;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:20px;padding:6px 14px;font-size:14px}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="in">
+<a href="#plan">Plan</a><a href="#terms">Terms</a><a href="#symbols">Symbols</a><a href="#tables">Tables and graphs</a><a href="#ungrouped">Ungrouped</a><a href="#grouped">Grouped</a><a href="#traps">Traps</a><a href="#calculator">Calculator</a><a href="#solutions">Worked solutions</a><a href="#quiz">Quiz</a><a href="#rstudio">RStudio</a>
+</div></nav>
+<main>
+<header>
+<h1>Chapter 1: Data Description and Numerical Measures</h1>
+<p>BAXI2233 Statistics and Probability. Built from your lecture notes, Tutorial 1 with its answer sheet, and the Chapter 1 exercise. Every answer below was recomputed, and all the tutorial answers agree with the lecturer's answer sheet.</p>
+</header>
+
+<section id="plan">
+<h2>How to master this chapter</h2>
+<p>Chapter 1 has no hard ideas. Marks are lost on small slips: a miscounted tally, the wrong divisor, boundaries mixed up with limits. So the way to master it is to drill the procedures until they are automatic.</p>
+<div class="grid2">
+<div class="card"><b>1. Learn the five procedures</b><ol><li>Classify: population or sample, type of variable</li><li>Frequency table for categories, then bar or pie</li><li>Frequency table for classes, then histogram, polygon, ogive</li><li>Mean, median, mode, range, variance, standard deviation from raw data</li><li>Mean, variance, standard deviation from a grouped table</li></ol></div>
+<div class="card"><b>2. Practise in this order</b><ol><li>Read a section here, then close it</li><li>Do the matching tutorial question on paper</li><li>Open the working below and compare line by line</li><li>Redo any question you got wrong the next day</li><li>Finish with the quiz and the three Exercise questions under time, about 35 minutes</li></ol></div>
+</div>
+<p class="tip">Chapter 1 feeds everything later in the course. The sample mean and sample standard deviation you compute here are the same <span class="bar">x</span> and s used in estimation and hypothesis testing from Chapter 6 onward.</p>
+</section>
+
+<section id="terms">
+<h2>1. The basic terms</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Population</td><td>Every element you are interested in</td><td>All employees of a company</td></tr>
+<tr><td>Sample</td><td>A part chosen from the population</td><td>50 persons selected from a city</td></tr>
+<tr><td>Parameter</td><td>A number computed from a population</td><td>&mu;, &sigma;</td></tr>
+<tr><td>Statistic</td><td>A number computed from a sample</td><td><span class="bar">x</span>, s</td></tr>
+<tr><td>Element</td><td>One subject or object you collect information about</td><td>One student</td></tr>
+<tr><td>Variable</td><td>A characteristic that differs between elements</td><td>Height</td></tr>
+<tr><td>Observation</td><td>The value of a variable for one element</td><td>172 cm</td></tr>
+<tr><td>Outlier</td><td>A value far smaller or larger than most of the data</td><td>15.44 hours when the rest are under 8</td></tr>
+<tr><td>Descriptive statistics</td><td>Organising, displaying and summarising data</td><td>Tables, graphs, mean</td></tr>
+<tr><td>Inferential statistics</td><td>Using a sample to decide or predict about a population</td><td>Estimating &mu; from <span class="bar">x</span></td></tr>
+</tbody></table></div>
+<h3>Types of variable</h3>
+<div class="tree">
+<div class="row"><div class="node top"><b>Variable</b><small>Ask first: is the value a number you can do arithmetic with?</small></div></div>
+<div class="row">
+<div class="node"><b>Qualitative</b><small>Categories. Colour, gender, brand of car, grade A to E.</small></div>
+<div class="node"><b>Quantitative, discrete</b><small>You count it. Number of cars, number of defects, persons in a family.</small></div>
+<div class="node"><b>Quantitative, continuous</b><small>You measure it, decimals are possible. Height, weight, time, temperature, salary, bills.</small></div>
+</div>
+</div>
+<p class="trap"><b>Trap.</b> Money counts as continuous in this course (monthly phone bills, salary), even though it looks countable in sen. A number used as a label, such as a matric number or postcode, is qualitative.</p>
+</section>
+
+<section id="symbols">
+<h2>Symbols used in this chapter</h2>
+<p>Greek letters (&mu;, &sigma;) are for a <b>population</b>. Ordinary letters (<span class="bar">x</span>, s) are for a <b>sample</b>. Capital N is a population size, small n is a sample size.</p>
+<div class="tw"><table>
+<thead><tr><th>Symbol</th><th>Say it as</th><th>Meaning</th><th>When you use it</th></tr></thead>
+<tbody>
+<tr><td>x</td><td>x</td><td>One data value (one observation)</td><td>Raw, ungrouped data</td></tr>
+<tr><td>n</td><td>small n</td><td>Number of values in a sample</td><td>Question says "a sample of", "selected", or just gives some values</td></tr>
+<tr><td>N</td><td>capital N</td><td>Number of values in a population</td><td>Question says "all"</td></tr>
+<tr><td>&Sigma;</td><td>sigma (capital), "sum of"</td><td>Add up everything that follows</td><td>Any total</td></tr>
+<tr><td>&Sigma;x</td><td>sum of x</td><td>Add all the values</td><td>Mean, variance</td></tr>
+<tr><td>&Sigma;x&sup2;</td><td>sum of x squared</td><td>Square each value first, then add</td><td>Variance and standard deviation</td></tr>
+<tr><td>(&Sigma;x)&sup2;</td><td>sum of x, all squared</td><td>Add the values first, then square the total</td><td>Variance and standard deviation</td></tr>
+<tr><td><span class="bar">x</span></td><td>x bar</td><td>Mean of a sample</td><td>Sample data</td></tr>
+<tr><td>&mu;</td><td>mu ("myu")</td><td>Mean of a population</td><td>Population data</td></tr>
+<tr><td>s</td><td>s</td><td>Standard deviation of a sample</td><td>Sample data, divide by n &minus; 1</td></tr>
+<tr><td>s&sup2;</td><td>s squared</td><td>Variance of a sample</td><td>Sample data, divide by n &minus; 1</td></tr>
+<tr><td>&sigma;</td><td>sigma (small)</td><td>Standard deviation of a population</td><td>Population data, divide by N</td></tr>
+<tr><td>&sigma;&sup2;</td><td>sigma squared</td><td>Variance of a population</td><td>Population data, divide by N</td></tr>
+<tr><td>f</td><td>f</td><td>Frequency: how many values fall in a category or class</td><td>Frequency tables, grouped data</td></tr>
+<tr><td>&Sigma;f</td><td>sum of f</td><td>Total frequency, the same number as n (or N)</td><td>Relative frequency, grouped formulas</td></tr>
+<tr><td>Rf</td><td>relative frequency</td><td>f divided by &Sigma;f, a proportion between 0 and 1</td><td>Tables, pie charts, histograms</td></tr>
+<tr><td>m</td><td>m</td><td>Class midpoint = (lower limit + upper limit)/2</td><td>Grouped data, polygon</td></tr>
+<tr><td>&Sigma;mf</td><td>sum of m f</td><td>Multiply each midpoint by its frequency, then add</td><td>Grouped mean and variance</td></tr>
+<tr><td>&Sigma;m&sup2;f</td><td>sum of m squared f</td><td>m &times; m &times; f for each class, then add</td><td>Grouped variance</td></tr>
+<tr><td>&radic;</td><td>square root</td><td>Standard deviation = &radic; of the variance</td><td>Last step of every standard deviation</td></tr>
+<tr><td>a &le; x &lt; b</td><td>a up to less than b</td><td>Class includes a but not b</td><td>Exclusive classes such as "20 to less than 40"</td></tr>
+<tr><td>a &le; x &le; b</td><td>a to b inclusive</td><td>Class includes both a and b</td><td>Inclusive classes such as 72 - 74</td></tr>
+</tbody></table></div>
+<p class="trap"><b>Trap.</b> &Sigma; (capital sigma) means "add up". &sigma; (small sigma) is the population standard deviation. Same Greek letter, two different jobs.</p>
+</section>
+
+<section id="tables">
+<h2>2. Frequency tables and graphs</h2>
+<h3>Qualitative data</h3>
+<p class="formula">Relative frequency = <span class="fr"><span>f</span><span>&Sigma;f</span></span> &nbsp;&nbsp; Percentage = relative frequency &times; 100% &nbsp;&nbsp; Pie angle = relative frequency &times; 360&deg;</p>
+<p>Check every table: frequencies add to n, relative frequencies add to 1, percentages add to 100%. Display with a <b>bar graph</b> (bars separated) or a <b>pie chart</b>.</p>
+<h3>Quantitative data: the class vocabulary</h3>
+<div class="tw"><table>
+<thead><tr><th>Idea</th><th>Inclusive classes, a &le; x &le; b<br>72 - 74, 75 - 77, ...</th><th>Exclusive classes, a &le; x &lt; b<br>20 to less than 40, 40 to less than 60, ...</th></tr></thead>
+<tbody>
+<tr><td>How to spot</td><td>There is a gap between one class and the next (74, then 75)</td><td>No gap, the upper limit equals the next lower limit</td></tr>
+<tr><td>Class boundaries</td><td>Halfway in the gap: 71.5 - 74.5, 74.5 - 77.5</td><td>Same as the limits: 20 - 40, 40 - 60</td></tr>
+<tr><td>Class midpoint m</td><td colspan="2">(lower limit + upper limit) / 2, for example (72 + 74)/2 = 73 and (20 + 40)/2 = 30</td></tr>
+<tr><td>Class width</td><td colspan="2">Upper boundary minus lower boundary, or the difference between two consecutive lower limits: 75 &minus; 72 = 3</td></tr>
+<tr><td>A value on a limit</td><td>Cannot happen, the classes do not touch</td><td>Goes into the higher class (40 goes in 40 to less than 60)</td></tr>
+</tbody></table></div>
+<p class="trap"><b>Trap.</b> The width of 72 - 74 is 3, not 74 &minus; 72 = 2. Always use boundaries (74.5 &minus; 71.5) or consecutive lower limits.</p>
+<h3>Cumulative distributions</h3>
+<p>Cumulative frequency is a running total: the number of values below the upper boundary of each class. Cumulative relative frequency = cumulative frequency / n. The last class must reach n, 1 and 100%.</p>
+<h3>The three graphs, using Table 1.3 from your notes</h3>
+<div class="tw"><table>
+<thead><tr><th>Graph</th><th>Horizontal axis</th><th>Vertical axis</th><th>How it is drawn</th></tr></thead>
+<tbody>
+<tr><td>Histogram</td><td>Class boundaries (or classes)</td><td>f, relative f or %</td><td>Bars that touch each other</td></tr>
+<tr><td>Polygon</td><td>Class midpoints</td><td>f, relative f or %</td><td>Points joined with straight lines</td></tr>
+<tr><td>Ogive</td><td>Upper class boundaries</td><td>Cumulative f, relative f or %</td><td>Points joined, the line never goes down</td></tr>
+</tbody></table></div>
+<div class="grid2">
+<div class="card"><b>Histogram with polygon</b><div id="ch1"></div><small>Frequencies 14, 6, 12, 8, 10. Bars sit between boundaries, polygon points sit at midpoints 73, 76, 79, 82, 85.</small></div>
+<div class="card"><b>Ogive</b><div id="ch2"></div><small>Cumulative frequencies 14, 20, 32, 40, 50 plotted at upper boundaries 74.5 to 86.5, starting from 0 at 71.5.</small></div>
+</div>
+<p class="tip">Always label both axes and give the graph a title. In a written test those labels carry marks.</p>
+</section>
+
+<section id="ungrouped">
+<h2>3. Measures for ungrouped (raw) data</h2>
+<h3>Centre</h3>
+<div class="tw"><table>
+<thead><tr><th>Measure</th><th>How</th><th>Watch for</th></tr></thead>
+<tbody>
+<tr><td>Mean</td><td><span class="bar">x</span> = <span class="fr"><span>&Sigma;x</span><span>n</span></span> for a sample, &mu; = <span class="fr"><span>&Sigma;x</span><span>N</span></span> for a population</td><td>Pulled towards outliers</td></tr>
+<tr><td>Median</td><td>Sort first. If n is odd, take the value in position (n + 1)/2. If n is even, average the values in positions n/2 and n/2 + 1.</td><td>Forgetting to sort is the most common mistake</td></tr>
+<tr><td>Mode</td><td>The value that occurs most often</td><td>There can be no mode, or more than one</td></tr>
+</tbody></table></div>
+<h3>Shape from mean, median and mode</h3>
+<div class="tw"><table>
+<thead><tr><th>Shape</th><th>Order</th><th>Picture</th></tr></thead>
+<tbody>
+<tr><td>Symmetric</td><td>mean = median = mode</td><td>Both tails equal</td></tr>
+<tr><td>Positively skewed (to the right)</td><td>mode &lt; median &lt; mean</td><td>Long tail on the right, big values drag the mean up</td></tr>
+<tr><td>Negatively skewed (to the left)</td><td>mean &lt; median &lt; mode</td><td>Long tail on the left</td></tr>
+</tbody></table></div>
+<p class="tip">Memory aid: the mean always sits on the side of the long tail, and the median is always in the middle of the three.</p>
+<h3>Spread</h3>
+<p class="formula">Range = largest value &minus; smallest value</p>
+<p class="formula">Sample: &nbsp; s&sup2; = <span class="fr"><span>&Sigma;x&sup2; &minus; (&Sigma;x)&sup2;/n</span><span>n &minus; 1</span></span> &nbsp;&nbsp;&nbsp; Population: &nbsp; &sigma;&sup2; = <span class="fr"><span>&Sigma;x&sup2; &minus; (&Sigma;x)&sup2;/N</span><span>N</span></span></p>
+<p class="formula">Standard deviation = <span class="rt">&radic;<span class="rad">variance</span></span></p>
+<p>A larger standard deviation means the values are more spread out around the mean. A smaller one means they are more consistent. Variance is in squared units, standard deviation is in the same units as the data.</p>
+<p class="trap"><b>Trap.</b> &Sigma;x&sup2; means square each value and then add. (&Sigma;x)&sup2; means add first and then square the total. They are different numbers and the formula uses both.</p>
+<h3>Full worked example: Tutorial question 9</h3>
+<div class="card">
+<p class="q">Weight lost (kg) by 15 new members: 5, 10, 8, 7, 12, 12, 5, 14, 11, 10, 21, 9, 8, 11, 8</p>
+<p><b>Sorted:</b> <span class="num">5, 5, 7, 8, 8, 8, 9, 10, 10, 11, 11, 12, 12, 14, 21</span></p><p><b>Sums:</b> n = 15, &Sigma;x = 151, &Sigma;x&sup2; = 1739</p><p><b>Mean</b> = <span class="fr"><span>&Sigma;x</span><span>n</span></span> = <span class="fr"><span>151</span><span>15</span></span> = <b>10.0667</b></p><p><b>Median:</b> n = 15 is odd, so the median is the 8th value = <b>10</b></p><p><b>Mode</b> = <b>8</b></p><p><b>Range</b> = 21 &minus; 5 = <b>16</b></p><p><b>Variance</b> s&sup2; = <span class="fr"><span>&Sigma;x&sup2; &minus; (&Sigma;x)&sup2;/n</span><span>n &minus; 1</span></span> = <span class="fr"><span>1739 &minus; 151&sup2;/15</span><span>14</span></span> = <span class="fr"><span>218.9333</span><span>14</span></span> = <b>15.6381</b></p><p><b>Standard deviation</b> s = <span class="rt">&radic;<span class="rad">15.6381</span></span> = <b>3.9545</b></p>
+</div>
+<h3>What happens when the data are changed</h3>
+<div class="tw"><table>
+<thead><tr><th>Change to every value</th><th>Mean</th><th>Standard deviation</th><th>Variance</th><th>Seen in</th></tr></thead>
+<tbody>
+<tr><td>Add a constant c</td><td>Increases by c</td><td>Unchanged</td><td>Unchanged</td><td>Tutorial 10</td></tr>
+<tr><td>Multiply by a constant k</td><td>Multiplied by k</td><td>Multiplied by k</td><td>Multiplied by k&sup2;</td><td>Tutorial 8</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="grouped">
+<h2>4. Measures for grouped data</h2>
+<p>When you only have a frequency table, treat every value in a class as if it sits at the class midpoint m. Then add two columns, mf and m&sup2;f, and use their totals.</p>
+<p class="formula">Mean = <span class="fr"><span>&Sigma;mf</span><span>n</span></span> &nbsp;&nbsp;&nbsp; Sample: s&sup2; = <span class="fr"><span>&Sigma;m&sup2;f &minus; (&Sigma;mf)&sup2;/n</span><span>n &minus; 1</span></span> &nbsp;&nbsp;&nbsp; Population: &sigma;&sup2; = <span class="fr"><span>&Sigma;m&sup2;f &minus; (&Sigma;mf)&sup2;/N</span><span>N</span></span></p>
+<p>Here n (or N) is the total frequency &Sigma;f, not the number of classes.</p>
+<p class="trap"><b>Trap.</b> m&sup2;f means m &times; m &times; f. Do not compute (mf)&sup2;. A quick way: multiply the mf column by m again.</p>
+<h3>Full worked example: Tutorial question 11</h3>
+<div class="card">
+<p class="q">Internet bills for a sample of 50 families.</p>
+<div class="tw"><table><thead><tr><th>Class</th><th>f</th><th>Midpoint m</th><th>mf</th><th>m&sup2;f</th></tr></thead><tbody><tr><td>20 to less than 40</td><td>8</td><td>30</td><td>240</td><td>7200</td></tr><tr><td>40 to less than 60</td><td>13</td><td>50</td><td>650</td><td>32500</td></tr><tr><td>60 to less than 80</td><td>17</td><td>70</td><td>1190</td><td>83300</td></tr><tr><td>80 to less than 100</td><td>9</td><td>90</td><td>810</td><td>72900</td></tr><tr><td>100 to less than 120</td><td>3</td><td>110</td><td>330</td><td>36300</td></tr></tbody><tfoot><tr><td>Total</td><td>50</td><td></td><td>3220</td><td>232200</td></tr></tfoot></table></div><p><b>Mean</b> <span class="bar">x</span> = <span class="fr"><span>&Sigma;mf</span><span>n</span></span> = <span class="fr"><span>3220</span><span>50</span></span> = <b>64.4</b></p><p><b>Variance</b> s&sup2; = <span class="fr"><span>&Sigma;m&sup2;f &minus; (&Sigma;mf)&sup2;/n</span><span>n &minus; 1</span></span> = <span class="fr"><span>232200 &minus; 3220&sup2;/50</span><span>49</span></span> = <span class="fr"><span>24832</span><span>49</span></span> = <b>506.7755</b></p><p><b>Standard deviation</b> s = <span class="rt">&radic;<span class="rad">506.7755</span></span> = <b>22.5117</b></p>
+</div>
+<h3>Sample or population? Read the wording</h3>
+<div class="tw"><table>
+<thead><tr><th>Wording in the question</th><th>Treat as</th><th>Divide the variance by</th></tr></thead>
+<tbody>
+<tr><td>"a sample of 50 families", "10 shoppers who shopped", "randomly selected"</td><td>Sample: <span class="bar">x</span>, s</td><td>n &minus; 1</td></tr>
+<tr><td>"all 100 books at a library", "all 50 employees of a company"</td><td>Population: &mu;, &sigma;</td><td>N</td></tr>
+</tbody></table></div>
+<p>The answer sheet confirms this: Tutorial 11 (sample) gives 506.7755 using 49, and Tutorial 12 (all 100 books) gives 3.56 using 100.</p>
+</section>
+
+<section id="traps">
+<h2>Common traps and a final checklist</h2>
+<div class="grid2">
+<div class="card"><b>Where marks are usually lost</b><ul>
+<li>Median taken from unsorted data</li>
+<li>Dividing a sample variance by n, or a population variance by N &minus; 1</li>
+<li>Giving the variance when the question asks for the standard deviation, or the other way round</li>
+<li>Class width from limits (74 &minus; 72) instead of boundaries</li>
+<li>Ogive plotted at midpoints. It uses upper boundaries.</li>
+<li>Polygon plotted at boundaries. It uses midpoints.</li>
+<li>Histogram bars drawn with gaps, or a bar graph drawn without gaps</li>
+<li>Tally that does not add up to n</li>
+<li>Rounding too early. Keep at least 4 decimal places until the last step.</li>
+</ul></div>
+<div class="card"><b>Before you hand in</b><ul>
+<li>&Sigma;f equals n. Relative frequencies total 1.</li>
+<li>Last cumulative frequency equals n</li>
+<li>Mean lies between the smallest and largest value</li>
+<li>Variance is not negative</li>
+<li>Standard deviation is smaller than the range</li>
+<li>Units written, axes labelled, graph titled</li>
+<li>Answers given to 4 decimal places, the style used in the answer sheet</li>
+</ul></div>
+</div>
+<h3>Two things in the notes to double check with your lecturer</h3>
+<ul>
+<li><b>Example 1.8</b> gives Range = 5.6 &minus; 2.8 = 2.8, but the smallest value in the data is 2.5, so the range should be 5.6 &minus; 2.5 = 3.1. The standard deviation 0.9709 and variance 0.9427 in that example are correct.</li>
+<li><b>Example 1.6</b> lists a pen drive weight of 2203 g among values near 200. It looks like a typing slip for 203. The median 199.5 is the same either way.</li>
+</ul>
+</section>
+
+<section id="calculator" class="calc">
+<h2>Check your working</h2>
+<p>Type your own data to see every intermediate number, so you can find the exact line where your paper working went wrong.</p>
+<div class="grid2">
+<div class="card">
+<b>Ungrouped data</b>
+<label for="ux">Values, separated by spaces or commas<textarea id="ux" rows="3">5 10 8 7 12 12 5 14 11 10 21 9 8 11 8</textarea></label>
+<div class="ctl"><div class="seg" role="group" aria-label="Data type"><label><input type="radio" name="utype" id="us" value="s" checked>Sample</label><label><input type="radio" name="utype" id="up" value="p">Population</label></div><button type="button" id="ugo">Calculate</button></div>
+<div class="out" id="uout"></div>
+</div>
+<div class="card">
+<b>Grouped data</b>
+<label for="gx">One class per line: lower limit, upper limit, frequency<textarea id="gx" rows="6">20 40 8
+40 60 13
+60 80 17
+80 100 9
+100 120 3</textarea></label>
+<div class="ctl"><div class="seg" role="group" aria-label="Data type"><label><input type="radio" name="gtype" id="gs" value="s" checked>Sample</label><label><input type="radio" name="gtype" id="gp" value="p">Population</label></div><button type="button" id="ggo">Calculate</button></div>
+<div class="out" id="gout"></div>
+</div>
+</div>
+</section>
+
+<section id="solutions">
+<h2>Worked solutions</h2>
+<p>Try each question on paper first, then open the working. The green note shows where the result was checked against the lecturer's answer sheet.</p>
+<h3>Tutorial Chapter 1</h3>
+<details class="sol"><summary><span class="tag">T1</span><span class="st">Population or sample</span><span class="chk">answer sheet matches</span></summary><div class="sb"><p class="q">Decide for each: ages of all members of a family; days missed by all employees last month; marital status of 50 persons selected from a city; computers sold last week at all stores in Taman Tasik Utama; scores of 100 students in a statistics class.</p><div class="tw"><table><thead><tr><th>Part</th><th>Answer</th><th>Why</th></tr></thead><tbody><tr><td>a</td><td>Population</td><td>"All members" of the group you care about</td></tr><tr><td>b</td><td>Population</td><td>"All employees" of the company</td></tr><tr><td>c</td><td>Sample</td><td>50 persons "selected from" a larger city</td></tr><tr><td>d</td><td>Population</td><td>"All computer stores" in the area</td></tr><tr><td>e</td><td>Sample</td><td>The answer sheet treats the 100 students as a part of a bigger group of statistics students</td></tr></tbody></table></div><p class="tip">Look for the words <b>all</b> or <b>every</b> (population) and <b>selected</b>, <b>sample of</b>, <b>randomly chosen</b> (sample). Part (e) has no keyword, so remember the lecturer's answer is sample.</p></div></details>
+<details class="sol"><summary><span class="tag">T2</span><span class="st">Type of variable</span><span class="chk">answer sheet matches</span></summary><div class="sb"><p class="q">Persons in a family; types of cars; colour of eyes; monthly phone bills; length of a frog's jump.</p><div class="tw"><table><thead><tr><th>Part</th><th>Answer</th><th>Why</th></tr></thead><tbody><tr><td>a</td><td>Quantitative, discrete</td><td>You count people: 1, 2, 3...</td></tr><tr><td>b</td><td>Qualitative</td><td>Categories, no numbers</td></tr><tr><td>c</td><td>Qualitative</td><td>Categories, no numbers</td></tr><tr><td>d</td><td>Quantitative, continuous</td><td>Money is measured, can take decimals</td></tr><tr><td>e</td><td>Quantitative, continuous</td><td>Length is measured</td></tr></tbody></table></div></div></details>
+<details class="sol"><summary><span class="tag">T3</span><span class="st">Cereal carton defects (qualitative)</span><span class="chk">frequencies match answer sheet</span></summary><div class="sb"><p class="q">50 unacceptable cartons with reason codes. Build the frequency table, relative frequencies and percentages, a bar graph and a pie chart.</p><p>Tally each code. A quick way to avoid miscounting: go row by row and cross out each letter as you tally it, then check the total is 50.</p><div class="tw"><table><thead><tr><th>Reason</th><th>f</th><th>Relative frequency</th><th>Percentage</th><th>Pie angle</th></tr></thead><tbody><tr><td>U</td><td>12</td><td>12/50 = 0.24</td><td>24%</td><td>86.4&deg;</td></tr><tr><td>S</td><td>16</td><td>16/50 = 0.32</td><td>32%</td><td>115.2&deg;</td></tr><tr><td>I</td><td>2</td><td>2/50 = 0.04</td><td>4%</td><td>14.4&deg;</td></tr><tr><td>G</td><td>4</td><td>4/50 = 0.08</td><td>8%</td><td>28.8&deg;</td></tr><tr><td>D</td><td>9</td><td>9/50 = 0.18</td><td>18%</td><td>64.8&deg;</td></tr><tr><td>P</td><td>1</td><td>1/50 = 0.02</td><td>2%</td><td>7.2&deg;</td></tr><tr><td>R</td><td>3</td><td>3/50 = 0.06</td><td>6%</td><td>21.6&deg;</td></tr><tr><td>C</td><td>2</td><td>2/50 = 0.04</td><td>4%</td><td>14.4&deg;</td></tr><tr><td>H</td><td>1</td><td>1/50 = 0.02</td><td>2%</td><td>7.2&deg;</td></tr></tbody><tfoot><tr><td>Total</td><td>50</td><td>1</td><td>100%</td><td>360&deg;</td></tr></tfoot></table></div><p><b>Bar graph:</b> reasons on the horizontal axis, frequency on the vertical axis, bars of equal width with gaps between them. <b>Pie chart:</b> angle of each slice = relative frequency &times; 360&deg;. Label each slice with its percentage.</p></div></details>
+<details class="sol"><summary><span class="tag">T4</span><span class="st">Car repair costs (quantitative, inclusive classes)</span><span class="chk">frequencies, boundaries and cumulative f match answer sheet</span></summary><div class="sb"><p class="q">30 repair costs in RM. First class starts at RM1, class width RM1400. Build the distributions, histogram, polygon and ogive, and give the boundaries and width of the fourth class.</p><p>Width 1400 starting at 1 gives lower limits 1, 1401, 2801, 4201, 5601. These are <b>inclusive</b> classes (there is a gap of 1 between 1400 and 1401), so the boundaries sit halfway in the gap.</p><div class="tw"><table><thead><tr><th>Class limits</th><th>Class boundaries</th><th>Midpoint</th><th>f</th><th>Rel. f</th><th>%</th><th>Cum. f</th><th>Cum. rel. f</th><th>Cum. %</th></tr></thead><tbody><tr><td>1 - 1400</td><td>0.5 - 1400.5</td><td>700.5</td><td>11</td><td>0.3667</td><td>36.6667%</td><td>11</td><td>0.3667</td><td>36.6667%</td></tr><tr><td>1401 - 2800</td><td>1400.5 - 2800.5</td><td>2100.5</td><td>10</td><td>0.3333</td><td>33.3333%</td><td>21</td><td>0.7</td><td>70%</td></tr><tr><td>2801 - 4200</td><td>2800.5 - 4200.5</td><td>3500.5</td><td>3</td><td>0.1</td><td>10%</td><td>24</td><td>0.8</td><td>80%</td></tr><tr><td>4201 - 5600</td><td>4200.5 - 5600.5</td><td>4900.5</td><td>2</td><td>0.0667</td><td>6.6667%</td><td>26</td><td>0.8667</td><td>86.6667%</td></tr><tr><td>5601 - 7000</td><td>5600.5 - 7000.5</td><td>6300.5</td><td>4</td><td>0.1333</td><td>13.3333%</td><td>30</td><td>1</td><td>100%</td></tr></tbody><tfoot><tr><td>Total</td><td></td><td></td><td>30</td><td>1</td><td>100%</td><td></td><td></td><td></td></tr></tfoot></table></div><p><b>(d)</b> Fourth class 4201 - 5600: boundaries <b>4200.5 to 5600.5</b>, width = 5600.5 &minus; 4200.5 = <b>1400</b>.</p><p><b>(c) Histogram:</b> boundaries on the horizontal axis, relative frequency on the vertical axis, bars touching. <b>Polygon:</b> plot relative frequency above each midpoint (700.5, 2100.5, 3500.5, 4900.5, 6300.5) and join with straight lines.</p><p><b>(f) Ogive:</b> plot cumulative frequency against the <b>upper boundaries</b>: (1400.5, 11), (2800.5, 21), (4200.5, 24), (5600.5, 26), (7000.5, 30). Start the curve at (0.5, 0).</p></div></details>
+<details class="sol"><summary><span class="tag">T5</span><span class="st">Light bulb life, Manufacturer A vs B (exclusive classes)</span><span class="chk">frequencies and conclusion match answer sheet</span></summary><div class="sb"><p class="q">40 bulbs from each manufacturer. Classes 650-750, 750-850, ... for A and 750-850, 850-950, ... for B. Build percentage and cumulative percentage distributions, draw the graphs, and say which manufacturer has longer lasting bulbs.</p><p>These are <b>exclusive</b> classes: 650 - 750 means 650 &le; x &lt; 750. A value that lands exactly on a limit goes in the higher class. The limits are already the boundaries.</p><h4>Manufacturer A</h4><div class="tw"><table><thead><tr><th>Class</th><th>f</th><th>%</th><th>Cum. %</th></tr></thead><tbody><tr><td>650 - 750</td><td>3</td><td>7.5%</td><td>7.5%</td></tr><tr><td>750 - 850</td><td>5</td><td>12.5%</td><td>20%</td></tr><tr><td>850 - 950</td><td>20</td><td>50%</td><td>70%</td></tr><tr><td>950 - 1050</td><td>9</td><td>22.5%</td><td>92.5%</td></tr><tr><td>1050 - 1150</td><td>3</td><td>7.5%</td><td>100%</td></tr></tbody><tfoot><tr><td>Total</td><td>40</td><td>100%</td><td></td></tr></tfoot></table></div><h4>Manufacturer B</h4><div class="tw"><table><thead><tr><th>Class</th><th>f</th><th>%</th><th>Cum. %</th></tr></thead><tbody><tr><td>750 - 850</td><td>2</td><td>5%</td><td>5%</td></tr><tr><td>850 - 950</td><td>8</td><td>20%</td><td>25%</td></tr><tr><td>950 - 1050</td><td>16</td><td>40%</td><td>65%</td></tr><tr><td>1050 - 1150</td><td>9</td><td>22.5%</td><td>87.5%</td></tr><tr><td>1150 - 1250</td><td>5</td><td>12.5%</td><td>100%</td></tr></tbody><tfoot><tr><td>Total</td><td>40</td><td>100%</td><td></td></tr></tfoot></table></div><p><b>Graphs:</b> histograms use the class limits on the horizontal axis and percentage on the vertical axis. Polygons use midpoints (A: 700, 800, 900, 1000, 1100. B: 800, 900, 1000, 1100, 1200). Ogives use upper limits against cumulative percentage.</p><p><b>(g) Manufacturer B lasts longer.</b> Its whole distribution sits further to the right. For example, 35% of B bulbs last 1050 hours or more (14 of 40) compared with 7.5% of A bulbs (3 of 40), and B's ogive lies to the right of A's. Give a number like this in your explanation, not only the conclusion.</p></div></details>
+<details class="sol"><summary><span class="tag">T6</span><span class="st">Computer terminals, mean, median, mode</span><span class="chk">27.5, 27.5, 23 match</span></summary><div class="sb"><p class="q">24, 32, 27, 23, 35, 33, 29, 21, 23, 28 (sample of 10 days).</p><p><b>Sorted:</b> <span class="num">21, 23, 23, 24, 27, 28, 29, 32, 33, 35</span></p><p><b>Sums:</b> n = 10, &Sigma;x = 275, &Sigma;x&sup2; = 7767</p><p><b>Mean</b> = <span class="fr"><span>&Sigma;x</span><span>n</span></span> = <span class="fr"><span>275</span><span>10</span></span> = <b>27.5</b></p><p><b>Median:</b> n = 10 is even, so average the 5th and 6th values: (27 + 28)/2 = <b>27.5</b></p><p><b>Mode</b> = <b>23</b></p></div></details>
+<details class="sol"><summary><span class="tag">T7</span><span class="st">Find the missing score</span><span class="chk">68 matches</span></summary><div class="sb"><p class="q">Mean of eight students is 76. Seven scores are 81, 65, 93, 66, 71, 84, 80. Find the eighth.</p><p>Work backwards from the mean formula: &Sigma;x = n &times; mean = 8 &times; 76 = 608.</p><p>Sum of the seven known scores = 81 + 65 + 93 + 66 + 71 + 84 + 80 = 540.</p><p>Eighth score = 608 &minus; 540 = <b>68</b>.</p></div></details>
+<details class="sol"><summary><span class="tag">T8</span><span class="st">Multiplying every value by 2</span><span class="chk">9.4 and 18.8 match</span></summary><div class="sb"><p class="q">Data set I: 4, 8, 15, 9, 11. Data set II: 8, 16, 30, 18, 22. Find both means and comment.</p><p>Mean I = 47/5 = <b>9.4</b>. Mean II = 94/5 = <b>18.8</b>.</p><p><b>Comment:</b> 18.8 = 2 &times; 9.4. When every value is multiplied by a constant, the mean is multiplied by the same constant.</p><p class="tip">Extra fact that often follows this question: the standard deviation is also multiplied by the constant (here 4.0373 becomes 8.0747), and the variance by the constant squared.</p></div></details>
+<details class="sol"><summary><span class="tag">T9</span><span class="st">Weight lost, all six measures</span><span class="chk">all six match answer sheet</span></summary><div class="sb"><p class="q">5, 10, 8, 7, 12, 12, 5, 14, 11, 10, 21, 9, 8, 11, 8 (15 members, a sample).</p><p><b>Sorted:</b> <span class="num">5, 5, 7, 8, 8, 8, 9, 10, 10, 11, 11, 12, 12, 14, 21</span></p><p><b>Sums:</b> n = 15, &Sigma;x = 151, &Sigma;x&sup2; = 1739</p><p><b>Mean</b> = <span class="fr"><span>&Sigma;x</span><span>n</span></span> = <span class="fr"><span>151</span><span>15</span></span> = <b>10.0667</b></p><p><b>Median:</b> n = 15 is odd, so the median is the 8th value = <b>10</b></p><p><b>Mode</b> = <b>8</b></p><p><b>Range</b> = 21 &minus; 5 = <b>16</b></p><p><b>Variance</b> s&sup2; = <span class="fr"><span>&Sigma;x&sup2; &minus; (&Sigma;x)&sup2;/n</span><span>n &minus; 1</span></span> = <span class="fr"><span>1739 &minus; 151&sup2;/15</span><span>14</span></span> = <span class="fr"><span>218.9333</span><span>14</span></span> = <b>15.6381</b></p><p><b>Standard deviation</b> s = <span class="rt">&radic;<span class="rad">15.6381</span></span> = <b>3.9545</b></p></div></details>
+<details class="sol"><summary><span class="tag">T10</span><span class="st">Adding 7 to every value</span><span class="chk">14.6390 for both matches</span></summary><div class="sb"><p class="q">Data set I: 12, 25, 37, 8, 41. Data set II: 19, 32, 44, 15, 48. Find both sample standard deviations and comment.</p><p><b>Set I:</b> &Sigma;x = 123, &Sigma;x&sup2; = 3883. s&sup2; = <span class="fr"><span>3883 &minus; 123&sup2;/5</span><span>4</span></span> = <span class="fr"><span>857.2</span><span>4</span></span> = 214.3, so s = <b>14.6390</b>.</p><p><b>Set II:</b> &Sigma;x = 158, &Sigma;x&sup2; = 5850. s&sup2; = <span class="fr"><span>5850 &minus; 158&sup2;/5</span><span>4</span></span> = <span class="fr"><span>857.2</span><span>4</span></span> = 214.3, so s = <b>14.6390</b>.</p><p><b>Comment:</b> the two standard deviations are equal. Adding a constant shifts every value and the mean by the same amount, so the distances from the mean, and the spread, do not change.</p></div></details>
+<details class="sol"><summary><span class="tag">T11</span><span class="st">Internet bills, grouped sample</span><span class="chk">64.4, 506.7755, 22.5117 match</span></summary><div class="sb"><p class="q">Sample of 50 families, classes RM20 to less than 40 up to RM100 to less than 120.</p><div class="tw"><table><thead><tr><th>Class</th><th>f</th><th>Midpoint m</th><th>mf</th><th>m&sup2;f</th></tr></thead><tbody><tr><td>20 to less than 40</td><td>8</td><td>30</td><td>240</td><td>7200</td></tr><tr><td>40 to less than 60</td><td>13</td><td>50</td><td>650</td><td>32500</td></tr><tr><td>60 to less than 80</td><td>17</td><td>70</td><td>1190</td><td>83300</td></tr><tr><td>80 to less than 100</td><td>9</td><td>90</td><td>810</td><td>72900</td></tr><tr><td>100 to less than 120</td><td>3</td><td>110</td><td>330</td><td>36300</td></tr></tbody><tfoot><tr><td>Total</td><td>50</td><td></td><td>3220</td><td>232200</td></tr></tfoot></table></div><p><b>Mean</b> <span class="bar">x</span> = <span class="fr"><span>&Sigma;mf</span><span>n</span></span> = <span class="fr"><span>3220</span><span>50</span></span> = <b>64.4</b></p><p><b>Variance</b> s&sup2; = <span class="fr"><span>&Sigma;m&sup2;f &minus; (&Sigma;mf)&sup2;/n</span><span>n &minus; 1</span></span> = <span class="fr"><span>232200 &minus; 3220&sup2;/50</span><span>49</span></span> = <span class="fr"><span>24832</span><span>49</span></span> = <b>506.7755</b></p><p><b>Standard deviation</b> s = <span class="rt">&radic;<span class="rad">506.7755</span></span> = <b>22.5117</b></p></div></details>
+<details class="sol"><summary><span class="tag">T12</span><span class="st">Book weights, grouped population</span><span class="chk">7.8, 3.56, 1.8868 match</span></summary><div class="sb"><p class="q">Weights of <b>all</b> 100 books at a small library.</p><p class="tip">"All 100 books" means this is a population. Use &mu; and &sigma;, and divide by N, not N &minus; 1.</p><div class="tw"><table><thead><tr><th>Class</th><th>f</th><th>Midpoint m</th><th>mf</th><th>m&sup2;f</th></tr></thead><tbody><tr><td>3 to less than 5</td><td>5</td><td>4</td><td>20</td><td>80</td></tr><tr><td>5 to less than 7</td><td>30</td><td>6</td><td>180</td><td>1080</td></tr><tr><td>7 to less than 9</td><td>40</td><td>8</td><td>320</td><td>2560</td></tr><tr><td>9 to less than 11</td><td>20</td><td>10</td><td>200</td><td>2000</td></tr><tr><td>11 to less than 13</td><td>5</td><td>12</td><td>60</td><td>720</td></tr></tbody><tfoot><tr><td>Total</td><td>100</td><td></td><td>780</td><td>6440</td></tr></tfoot></table></div><p><b>Mean</b> &mu; = <span class="fr"><span>&Sigma;mf</span><span>N</span></span> = <span class="fr"><span>780</span><span>100</span></span> = <b>7.8</b></p><p><b>Variance</b> &sigma;&sup2; = <span class="fr"><span>&Sigma;m&sup2;f &minus; (&Sigma;mf)&sup2;/N</span><span>N</span></span> = <span class="fr"><span>6440 &minus; 780&sup2;/100</span><span>100</span></span> = <span class="fr"><span>356</span><span>100</span></span> = <b>3.56</b></p><p><b>Standard deviation</b> &sigma; = <span class="rt">&radic;<span class="rad">3.56</span></span> = <b>1.8868</b></p></div></details>
+<h3>Exercise for Chapter 1</h3>
+<p>No answer sheet was provided for these three, so these are my own computed answers.</p>
+<details class="sol"><summary><span class="tag">E1</span><span class="st">Ages of 21 workers</span></summary><div class="sb"><p class="q">Classes 21-30, 31-40, 41-50, 51-60, 61-70. Frequency table, relative frequencies and percentages, two percentage questions, histogram and polygon.</p><div class="tw"><table><thead><tr><th>Class limits</th><th>Class boundaries</th><th>Midpoint</th><th>f</th><th>Relative frequency</th><th>Percentage</th></tr></thead><tbody><tr><td>21 - 30</td><td>20.5 - 30.5</td><td>25.5</td><td>3</td><td>3/21 = 0.1429</td><td>14.2857%</td></tr><tr><td>31 - 40</td><td>30.5 - 40.5</td><td>35.5</td><td>4</td><td>4/21 = 0.1905</td><td>19.0476%</td></tr><tr><td>41 - 50</td><td>40.5 - 50.5</td><td>45.5</td><td>5</td><td>5/21 = 0.2381</td><td>23.8095%</td></tr><tr><td>51 - 60</td><td>50.5 - 60.5</td><td>55.5</td><td>6</td><td>6/21 = 0.2857</td><td>28.5714%</td></tr><tr><td>61 - 70</td><td>60.5 - 70.5</td><td>65.5</td><td>3</td><td>3/21 = 0.1429</td><td>14.2857%</td></tr></tbody><tfoot><tr><td>Total</td><td></td><td></td><td>21</td><td>1</td><td>100%</td></tr></tfoot></table></div><p><b>(c)</b> Between 31 and 50: classes 31-40 and 41-50, so (4 + 5)/21 = 9/21 = <b>42.86%</b>.</p><p><b>(d)</b> 51 or older: classes 51-60 and 61-70, so (6 + 3)/21 = 9/21 = <b>42.86%</b>.</p><p><b>(e) Histogram:</b> boundaries 20.5, 30.5, 40.5, 50.5, 60.5, 70.5 on the horizontal axis, frequency on the vertical axis, bars touching with heights 3, 4, 5, 6, 3. <b>Polygon:</b> join the points (25.5, 3), (35.5, 4), (45.5, 5), (55.5, 6), (65.5, 3).</p><p class="tip">Add percentages from the exact fractions (9/21), not from the rounded column. 19.05 + 23.81 happens to give 42.86 here, but rounding can put you off by 0.01.</p></div></details>
+<details class="sol"><summary><span class="tag">E2</span><span class="st">Supermarket spending, all six measures</span></summary><div class="sb"><p class="q">76, 108, 91, 173, 54, 32, 76, 189, 121, 85 (10 shoppers, a sample).</p><p><b>Sorted:</b> <span class="num">32, 54, 76, 76, 85, 91, 108, 121, 173, 189</span></p><p><b>Sums:</b> n = 10, &Sigma;x = 1005, &Sigma;x&sup2; = 122953</p><p><b>Mean</b> = <span class="fr"><span>&Sigma;x</span><span>n</span></span> = <span class="fr"><span>1005</span><span>10</span></span> = <b>100.5</b></p><p><b>Median:</b> n = 10 is even, so average the 5th and 6th values: (85 + 91)/2 = <b>88</b></p><p><b>Mode</b> = <b>76</b></p><p><b>Range</b> = 189 &minus; 32 = <b>157</b></p><p><b>Variance</b> s&sup2; = <span class="fr"><span>&Sigma;x&sup2; &minus; (&Sigma;x)&sup2;/n</span><span>n &minus; 1</span></span> = <span class="fr"><span>122953 &minus; 1005&sup2;/10</span><span>9</span></span> = <span class="fr"><span>21950.5</span><span>9</span></span> = <b>2438.9444</b></p><p><b>Standard deviation</b> s = <span class="rt">&radic;<span class="rad">2438.9444</span></span> = <b>49.3857</b></p></div></details>
+<details class="sol"><summary><span class="tag">E3</span><span class="st">Car values, grouped population</span></summary><div class="sb"><p class="q">Values (in thousands of dollars) of cars owned by <b>all</b> 50 employees of a company.</p><p class="tip">"All 50 employees" makes this a population, the same situation as Tutorial 12, so divide by N = 50.</p><div class="tw"><table><thead><tr><th>Class</th><th>f</th><th>Midpoint m</th><th>mf</th><th>m&sup2;f</th></tr></thead><tbody><tr><td>0 to less than 10</td><td>12</td><td>5</td><td>60</td><td>300</td></tr><tr><td>10 to less than 20</td><td>18</td><td>15</td><td>270</td><td>4050</td></tr><tr><td>20 to less than 30</td><td>11</td><td>25</td><td>275</td><td>6875</td></tr><tr><td>30 to less than 40</td><td>6</td><td>35</td><td>210</td><td>7350</td></tr><tr><td>40 to less than 50</td><td>3</td><td>45</td><td>135</td><td>6075</td></tr></tbody><tfoot><tr><td>Total</td><td>50</td><td></td><td>950</td><td>24650</td></tr></tfoot></table></div><p><b>Mean</b> &mu; = <span class="fr"><span>&Sigma;mf</span><span>N</span></span> = <span class="fr"><span>950</span><span>50</span></span> = <b>19</b></p><p><b>Variance</b> &sigma;&sup2; = <span class="fr"><span>&Sigma;m&sup2;f &minus; (&Sigma;mf)&sup2;/N</span><span>N</span></span> = <span class="fr"><span>24650 &minus; 950&sup2;/50</span><span>50</span></span> = <span class="fr"><span>6600</span><span>50</span></span> = <b>132</b></p><p><b>Standard deviation</b> &sigma; = <span class="rt">&radic;<span class="rad">132</span></span> = <b>11.4891</b></p><p>Units: mean = 19 thousand dollars, standard deviation = 11.4891 thousand dollars. If a marker treats it as a sample (divide by 49) the values would be s&sup2; = 134.6939 and s = 11.6058, but the wording says "all".</p></div></details>
+<h3>Exercises inside the lecture notes (1.1 to 1.7)</h3>
+<details class="sol"><summary><span class="tag">1.1</span><span class="st">IT grades of 50 students</span></summary><div class="sb"><p class="q">Frequency table, relative frequencies, percentage with A or E, bar graph.</p><div class="tw"><table><thead><tr><th>Grade</th><th>f</th><th>Relative frequency</th><th>Percentage</th></tr></thead><tbody><tr><td>A</td><td>7</td><td>7/50 = 0.14</td><td>14%</td></tr><tr><td>B</td><td>12</td><td>12/50 = 0.24</td><td>24%</td></tr><tr><td>C</td><td>20</td><td>20/50 = 0.4</td><td>40%</td></tr><tr><td>D</td><td>9</td><td>9/50 = 0.18</td><td>18%</td></tr><tr><td>E</td><td>2</td><td>2/50 = 0.04</td><td>4%</td></tr></tbody><tfoot><tr><td>Total</td><td>50</td><td>1</td><td>100%</td></tr></tfoot></table></div><p><b>(c)</b> A or E: (7 + 2)/50 = <b>18%</b>.</p><p><b>(d)</b> Bars for A to E with heights 7, 12, 20, 9, 2.</p></div></details>
+<details class="sol"><summary><span class="tag">1.2</span><span class="st">Instructor evaluation, 30 students</span></summary><div class="sb"><p class="q">Frequency table, percentages, excellent or above average, pie chart.</p><div class="tw"><table><thead><tr><th>Rating</th><th>f</th><th>Relative frequency</th><th>Percentage</th></tr></thead><tbody><tr><td>Excellent (E)</td><td>5</td><td>5/30 = 0.1667</td><td>16.6667%</td></tr><tr><td>Above average (AA)</td><td>11</td><td>11/30 = 0.3667</td><td>36.6667%</td></tr><tr><td>Average (A)</td><td>8</td><td>8/30 = 0.2667</td><td>26.6667%</td></tr><tr><td>Below average (B)</td><td>3</td><td>3/30 = 0.1</td><td>10%</td></tr><tr><td>Poor (P)</td><td>3</td><td>3/30 = 0.1</td><td>10%</td></tr></tbody><tfoot><tr><td>Total</td><td>30</td><td>1</td><td>100%</td></tr></tfoot></table></div><p><b>(c)</b> E or AA: (5 + 11)/30 = <b>53.33%</b>.</p><p><b>(d)</b> Pie angles: 60&deg;, 132&deg;, 96&deg;, 36&deg;, 36&deg;.</p></div></details>
+<details class="sol"><summary><span class="tag">1.3</span><span class="st">Computer terminals over 30 days</span></summary><div class="sb"><p class="q">Classes 21-23, 24-26, ... Distributions, histogram, polygon, ogive.</p><div class="tw"><table><thead><tr><th>Class</th><th>f</th><th>Relative frequency</th><th>Percentage</th><th>Cum. f</th><th>Cum. rel. f</th><th>Cum. %</th></tr></thead><tbody><tr><td>21 - 23</td><td>7</td><td>7/30 = 0.2333</td><td>23.3333%</td><td>7</td><td>0.2333</td><td>23.3333%</td></tr><tr><td>24 - 26</td><td>4</td><td>4/30 = 0.1333</td><td>13.3333%</td><td>11</td><td>0.3667</td><td>36.6667%</td></tr><tr><td>27 - 29</td><td>9</td><td>9/30 = 0.3</td><td>30%</td><td>20</td><td>0.6667</td><td>66.6667%</td></tr><tr><td>30 - 32</td><td>4</td><td>4/30 = 0.1333</td><td>13.3333%</td><td>24</td><td>0.8</td><td>80%</td></tr><tr><td>33 - 35</td><td>6</td><td>6/30 = 0.2</td><td>20%</td><td>30</td><td>1</td><td>100%</td></tr></tbody><tfoot><tr><td>Total</td><td>30</td><td>1</td><td>100%</td><td></td><td></td><td></td></tr></tfoot></table></div><p>Boundaries: 20.5, 23.5, 26.5, 29.5, 32.5, 35.5. Midpoints: 22, 25, 28, 31, 34. Ogive points: (20.5, 0), (23.5, 7), (26.5, 11), (29.5, 20), (32.5, 24), (35.5, 30).</p></div></details>
+<details class="sol"><summary><span class="tag">1.4</span><span class="st">Keyboards assembled over 20 days</span></summary><div class="sb"><p class="q">Mean, median, mode.</p><p><b>Sorted:</b> <span class="num">38, 41, 41, 42, 43, 44, 45, 45, 46, 48, 48, 50, 50, 50, 52, 53, 56, 56, 56, 56</span></p><p><b>Sums:</b> n = 20, &Sigma;x = 960, &Sigma;x&sup2; = 46686</p><p><b>Mean</b> = <span class="fr"><span>&Sigma;x</span><span>n</span></span> = <span class="fr"><span>960</span><span>20</span></span> = <b>48</b></p><p><b>Median:</b> n = 20 is even, so average the 10th and 11th values: (48 + 48)/2 = <b>48</b></p><p><b>Mode</b> = <b>56</b></p></div></details>
+<details class="sol"><summary><span class="tag">1.5</span><span class="st">Study hours with an outlier</span></summary><div class="sb"><p class="q">1.83, 2.91, 4.31, 1.78, 4.16, 6.52, 7.04, 6.91, 1.69, 15.44</p><div class="tw"><table><thead><tr><th></th><th>Mean</th><th>Median</th></tr></thead><tbody><tr><td>All 10 values</td><td>52.59/10 = 5.259</td><td>(4.16 + 4.31)/2 = 4.235</td></tr><tr><td>Without 15.44</td><td>37.15/9 = 4.1278</td><td>5th value = 4.16</td></tr><tr><td>Change</td><td>1.1312</td><td>0.075</td></tr></tbody></table></div><p><b>(b)</b> Yes, 15.44 is an outlier. The mean changes by much more than the median.</p><p><b>(c)</b> The <b>median</b> is the better summary here because it is not pulled by the outlier.</p></div></details>
+<details class="sol"><summary><span class="tag">1.6</span><span class="st">Binarization algorithm, Type A vs Type B</span></summary><div class="sb"><p class="q">Range, standard deviation and variance for each, then conclude.</p><div class="tw"><table><thead><tr><th></th><th>Range</th><th>Variance s&sup2;</th><th>Standard deviation s</th></tr></thead><tbody><tr><td>Type A</td><td>2.22 &minus; 2.02 = 0.20</td><td>0.0050</td><td>0.0709</td></tr><tr><td>Type B</td><td>2.52 &minus; 1.99 = 0.53</td><td>0.0413</td><td>0.2032</td></tr></tbody></table></div><p>Sums: A has &Sigma;x = 25.29, &Sigma;x&sup2; = 53.3539. B has &Sigma;x = 26.82, &Sigma;x&sup2; = 60.3968. n = 12 for both.</p><p><b>(b)</b> Type B has the larger range, variance and standard deviation, so its times are more spread out. The algorithm is more consistent on Type A images.</p></div></details>
+<details class="sol"><summary><span class="tag">1.7</span><span class="st">Internet bills, 66 families</span></summary><div class="sb"><p class="q">Grouped sample, RM40 to less than 70 up to RM160 to less than 190.</p><div class="tw"><table><thead><tr><th>Class</th><th>f</th><th>Midpoint m</th><th>mf</th><th>m&sup2;f</th></tr></thead><tbody><tr><td>40 to less than 70</td><td>14</td><td>55</td><td>770</td><td>42350</td></tr><tr><td>70 to less than 100</td><td>17</td><td>85</td><td>1445</td><td>122825</td></tr><tr><td>100 to less than 130</td><td>21</td><td>115</td><td>2415</td><td>277725</td></tr><tr><td>130 to less than 160</td><td>10</td><td>145</td><td>1450</td><td>210250</td></tr><tr><td>160 to less than 190</td><td>4</td><td>175</td><td>700</td><td>122500</td></tr></tbody><tfoot><tr><td>Total</td><td>66</td><td></td><td>6780</td><td>775650</td></tr></tfoot></table></div><p><b>Mean</b> <span class="bar">x</span> = <span class="fr"><span>&Sigma;mf</span><span>n</span></span> = <span class="fr"><span>6780</span><span>66</span></span> = <b>102.7273</b></p><p><b>Variance</b> s&sup2; = <span class="fr"><span>&Sigma;m&sup2;f &minus; (&Sigma;mf)&sup2;/n</span><span>n &minus; 1</span></span> = <span class="fr"><span>775650 &minus; 6780&sup2;/66</span><span>65</span></span> = <span class="fr"><span>79159.0909</span><span>65</span></span> = <b>1217.8322</b></p><p><b>Standard deviation</b> s = <span class="rt">&radic;<span class="rad">1217.8322</span></span> = <b>34.8975</b></p></div></details>
+</section>
+
+<section id="quiz">
+<h2>Quick quiz</h2>
+<p>Fourteen questions on the points that are easiest to get wrong. Pick an answer to see the explanation.</p>
+<div class="qz" id="qz"></div>
+<div class="ctl"><span class="score" id="score">Score 0 of 0 answered</span><button type="button" class="ghost" id="qreset">Start again</button></div>
+</section>
+
+<section id="rstudio">
+<h2>The same work in RStudio</h2>
+<p>The lab sessions use RStudio, so here are the Chapter 1 commands. Note that <code>var()</code> and <code>sd()</code> in R always divide by n &minus; 1 (sample formulas).</p>
+<pre>x &lt;- c(5,10,8,7,12,12,5,14,11,10,21,9,8,11,8)   # Tutorial 9
+mean(x); median(x)          # 10.0667, 10
+table(x)                    # frequencies, the mode is the value with the largest count
+diff(range(x))              # range = 16
+var(x); sd(x)               # 15.6381, 3.9545  (sample, n - 1)
+
+g &lt;- c("U","G","U","S","H")                      # qualitative data
+f &lt;- table(g); f / sum(f)   # frequency and relative frequency
+barplot(f); pie(f)
+
+cls &lt;- cut(x, breaks = c(0,5,10,15,20,25))       # group into classes
+table(cls); cumsum(table(cls))                   # frequency and cumulative frequency
+hist(x)                                          # histogram
+
+m &lt;- c(30,50,70,90,110); fr &lt;- c(8,13,17,9,3)    # grouped data, Tutorial 11
+n &lt;- sum(fr); xbar &lt;- sum(m*fr)/n                # 64.4
+s2 &lt;- (sum(m^2*fr) - sum(m*fr)^2/n)/(n-1)        # 506.7755
+sqrt(s2)                                         # 22.5117</pre>
+</section>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function f4(v){return (Math.round(v*1e4)/1e4).toString()}
+function fr(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>'}
+
+/* ---------- charts for Table 1.3 ---------- */
+var B=[71.5,74.5,77.5,80.5,83.5,86.5],F=[14,6,12,8,10];
+function frame(yMax,yStep,yLab,xs,xLab){
+  var W=380,H=250,l=42,r=12,t=12,b=44,pw=W-l-r,ph=H-t-b;
+  var x0=70,x1=88;
+  var X=function(v){return l+(v-x0)/(x1-x0)*pw},Y=function(v){return t+ph-v/yMax*ph};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img">';
+  for(var y=0;y<=yMax;y+=yStep){s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(y)+'" y2="'+Y(y)+'" stroke="var(--line)"/><text x="'+(l-6)+'" y="'+(Y(y)+4)+'" text-anchor="end">'+y+'</text>'}
+  xs.forEach(function(v){s+='<line x1="'+X(v)+'" x2="'+X(v)+'" y1="'+(t+ph)+'" y2="'+(t+ph+4)+'" stroke="var(--muted)"/><text x="'+X(v)+'" y="'+(t+ph+17)+'" text-anchor="middle">'+v+'</text>'});
+  s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+(t+ph)+'" y2="'+(t+ph)+'" stroke="var(--muted)"/>';
+  s+='<text x="'+(l+pw/2)+'" y="'+(H-6)+'" text-anchor="middle">'+xLab+'</text>';
+  s+='<text transform="translate(11,'+(t+ph/2)+') rotate(-90)" text-anchor="middle">'+yLab+'</text>';
+  return {s:s,X:X,Y:Y};
+}
+(function(){
+  var c=frame(16,4,'Frequency',B,'Class boundaries'),s=c.s,pts=[];
+  F.forEach(function(f,i){
+    s+='<rect x="'+c.X(B[i])+'" y="'+c.Y(f)+'" width="'+(c.X(B[i+1])-c.X(B[i]))+'" height="'+(c.Y(0)-c.Y(f))+'" fill="var(--accent-soft)" stroke="var(--accent)"/>';
+    pts.push(c.X((B[i]+B[i+1])/2)+','+c.Y(f));
+  });
+  s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="var(--warn)" stroke-width="2"/>';
+  pts.forEach(function(p){var q=p.split(',');s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.5" fill="var(--warn)"/>'});
+  $('ch1').innerHTML=s+'</svg>';
+  $('ch1').firstChild.setAttribute('aria-label','Histogram of Table 1.3 with frequency polygon');
+})();
+(function(){
+  var c=frame(50,10,'Cumulative frequency',B,'Upper class boundaries'),s=c.s,cum=0,pts=[c.X(B[0])+','+c.Y(0)];
+  F.forEach(function(f,i){cum+=f;pts.push(c.X(B[i+1])+','+c.Y(cum))});
+  s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="var(--accent)" stroke-width="2"/>';
+  pts.forEach(function(p){var q=p.split(',');s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.5" fill="var(--accent)"/>'});
+  $('ch2').innerHTML=s+'</svg>';
+  $('ch2').firstChild.setAttribute('aria-label','Ogive of Table 1.3');
+})();
+
+/* ---------- calculators ---------- */
+function ordn(k){var m=k%100;if(m>=11&&m<=13)return k+'th';return k+(['th','st','nd','rd'][k%10]||'th')}
+function ungrouped(){
+  var raw=$('ux').value.split(/[\s,;]+/).filter(function(t){return t!==''});
+  var x=raw.map(Number);
+  if(!x.length||x.some(isNaN)){$('uout').innerHTML='<p class="err">Enter numbers only, separated by spaces or commas.</p>';return}
+  var pop=$('up').checked,n=x.length;
+  if(n<2&&!pop){$('uout').innerHTML='<p class="err">A sample needs at least two values.</p>';return}
+  var s=0,s2=0;x.forEach(function(v){s+=v;s2+=v*v});
+  var xs=x.slice().sort(function(a,b){return a-b}),med,mt;
+  if(n%2){med=xs[(n-1)/2];mt=ordn((n+1)/2)+' value'}else{med=(xs[n/2-1]+xs[n/2])/2;mt='average of the '+ordn(n/2)+' and '+ordn(n/2+1)+' values'}
+  var cnt={},mx=0;x.forEach(function(v){cnt[v]=(cnt[v]||0)+1;if(cnt[v]>mx)mx=cnt[v]});
+  var modes=Object.keys(cnt).filter(function(k){return cnt[k]===mx}).map(Number).sort(function(a,b){return a-b});
+  var d=pop?n:n-1,v=(s2-s*s/n)/d,sym=pop?'&sigma;':'s';
+  $('uout').innerHTML=
+   '<p><b>Sorted:</b> <span class="num">'+xs.map(f4).join(', ')+'</span></p>'+
+   '<p>n = '+n+', &Sigma;x = '+f4(s)+', &Sigma;x&sup2; = '+f4(s2)+'</p>'+
+   '<p><b>Mean</b> = '+fr(f4(s),n)+' = <b>'+f4(s/n)+'</b></p>'+
+   '<p><b>Median</b> ('+mt+') = <b>'+f4(med)+'</b></p>'+
+   '<p><b>Mode</b> = <b>'+(mx>1?modes.map(f4).join(', '):'no mode')+'</b></p>'+
+   '<p><b>Range</b> = '+f4(xs[n-1])+' &minus; '+f4(xs[0])+' = <b>'+f4(xs[n-1]-xs[0])+'</b></p>'+
+   '<p><b>Variance</b> '+sym+'&sup2; = '+fr(f4(s2)+' &minus; '+f4(s)+'&sup2;/'+n,d)+' = '+fr(f4(s2-s*s/n),d)+' = <b>'+f4(v)+'</b></p>'+
+   '<p><b>Standard deviation</b> '+sym+' = <b>'+f4(Math.sqrt(v))+'</b></p>';
+}
+function grouped(){
+  var lines=$('gx').value.split(/\n/).map(function(l){return l.trim()}).filter(function(l){return l}),rows=[],bad=false;
+  lines.forEach(function(l){var p=l.split(/[\s,;]+/).map(Number);if(p.length!==3||p.some(isNaN)||p[2]<0||p[1]<p[0])bad=true;else rows.push(p)});
+  if(bad||!rows.length){$('gout').innerHTML='<p class="err">Each line needs three numbers: lower limit, upper limit, frequency. For example: 20 40 8</p>';return}
+  var pop=$('gp').checked,n=0,S1=0,S2=0,h='<div class="tw"><table><thead><tr><th>Class</th><th>f</th><th>m</th><th>mf</th><th>m&sup2;f</th></tr></thead><tbody>';
+  rows.forEach(function(r){var m=(r[0]+r[1])/2;n+=r[2];S1+=m*r[2];S2+=m*m*r[2];h+='<tr><td>'+r[0]+' - '+r[1]+'</td><td>'+r[2]+'</td><td>'+f4(m)+'</td><td>'+f4(m*r[2])+'</td><td>'+f4(m*m*r[2])+'</td></tr>'});
+  var d=pop?n:n-1;
+  if(d<=0){$('gout').innerHTML='<p class="err">The total frequency is too small.</p>';return}
+  var v=(S2-S1*S1/n)/d,sym=pop?'&sigma;':'s';
+  h+='</tbody><tfoot><tr><td>Total</td><td>'+n+'</td><td></td><td>'+f4(S1)+'</td><td>'+f4(S2)+'</td></tr></tfoot></table></div>';
+  h+='<p><b>Mean</b> = '+fr(f4(S1),n)+' = <b>'+f4(S1/n)+'</b></p>'+
+     '<p><b>Variance</b> '+sym+'&sup2; = '+fr(f4(S2)+' &minus; '+f4(S1)+'&sup2;/'+n,d)+' = '+fr(f4(S2-S1*S1/n),d)+' = <b>'+f4(v)+'</b></p>'+
+     '<p><b>Standard deviation</b> '+sym+' = <b>'+f4(Math.sqrt(v))+'</b></p>';
+  $('gout').innerHTML=h;
+}
+$('ugo').addEventListener('click',ungrouped);$('ggo').addEventListener('click',grouped);
+['us','up'].forEach(function(i){$(i).addEventListener('change',ungrouped)});
+['gs','gp'].forEach(function(i){$(i).addEventListener('change',grouped)});
+ungrouped();grouped();
+
+/* ---------- quiz ---------- */
+var Q=[
+ ['A factory made 2,000 routers this month. An engineer tests the download speed of 40 of them. The 40 routers are a',['Sample','Population','Parameter','Variable'],0,'They are a part chosen from the 2,000, which is the population.'],
+ ['The mean speed of those 40 routers is a',['Population parameter','Sample statistic','Variable','Observation'],1,'A number computed from sample data is a statistic. A parameter comes from the whole population.'],
+ ['"Number of failed login attempts per day" is',['Qualitative','Quantitative, continuous','Quantitative, discrete','Neither'],2,'You count attempts: 0, 1, 2 and so on. Counted values are discrete.'],
+ ['Classes are 72 - 74, 75 - 77, 78 - 80. The class boundaries of 75 - 77 are',['75 to 77','74.5 to 77.5','74 to 78','75.5 to 76.5'],1,'Inclusive classes have a gap of 1, so boundaries sit halfway: 74.5 and 77.5.'],
+ ['The width of the class 75 - 77 is',['2','2.5','3','4'],2,'77.5 minus 74.5 = 3, or next lower limit minus this one: 78 minus 75 = 3.'],
+ ['Which graph plots cumulative frequency against upper class boundaries?',['Histogram','Polygon','Bar graph','Ogive'],3,'The ogive shows the running total, so it uses upper boundaries and never goes down.'],
+ ['The median of 9, 3, 14, 7, 7 is',['14','7','8','9'],1,'Sort first: 3, 7, 7, 9, 14. n = 5, so take the 3rd value, 7.'],
+ ['The median of 4, 6, 9, 11 is',['6','9','7.5','8'],2,'n is even, so average the 2nd and 3rd values: (6 + 9)/2 = 7.5.'],
+ ['A data set has mode 45, median 52 and mean 60. Its shape is',['Symmetric','Positively skewed','Negatively skewed','Cannot tell'],1,'mode < median < mean means a long right tail: positively skewed.'],
+ ['Every value in a data set is increased by 10. The standard deviation',['Increases by 10','Is multiplied by 10','Stays the same','Increases by 100'],2,'Adding a constant shifts everything equally, so the spread is unchanged (Tutorial 10).'],
+ ['For the sample 2, 4, 6, 8 the variance s² is',['5','6.6667','2.582','20'],1,'Σx = 20, Σx² = 120. (120 − 20²/4)/(4 − 1) = 20/3 = 6.6667. The value 5 comes from dividing by n, and 2.582 is the standard deviation.'],
+ ['In a grouped table, the midpoint of "10 to less than 20" is',['10','14.5','15','20'],2,'(10 + 20)/2 = 15.'],
+ ['A category has relative frequency 0.15. Its angle in a pie chart is',['15°','36°','54°','150°'],2,'0.15 × 360° = 54°.'],
+ ['Data: weights of all 100 books in a small library. To get the variance you divide by',['99','100','The number of classes','10'],1,'"All 100 books" is a population, so divide by N = 100 (Tutorial 12).']
+];
+var answered=0,correct=0;
+function drawQuiz(){
+  answered=0;correct=0;var h='';
+  Q.forEach(function(q,i){
+    h+='<div class="qq"><p>'+(i+1)+'. '+q[0]+'</p><div class="opts">';
+    q[1].forEach(function(o,j){h+='<button type="button" data-q="'+i+'" data-o="'+j+'">'+o+'</button>'});
+    h+='</div><div class="why" id="why'+i+'"></div></div>';
+  });
+  $('qz').innerHTML=h;upd();
+}
+function upd(){$('score').textContent='Score '+correct+' of '+answered+' answered ('+Q.length+' questions)'}
+$('qz').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b||b.disabled)return;
+  var i=+b.dataset.q,j=+b.dataset.o,q=Q[i];
+  var all=b.parentNode.querySelectorAll('button');
+  all.forEach(function(x,k){x.disabled=true;if(k===q[2])x.classList.add('right')});
+  if(j!==q[2])b.classList.add('wrong');else correct++;
+  answered++;
+  $('why'+i).textContent=(j===q[2]?'Correct. ':'Not quite. ')+q[3];
+  upd();
+});
+$('qreset').addEventListener('click',drawQuiz);
+drawQuiz();
+})();
+</script>
+</body>
+</html>
